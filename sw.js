@@ -30,7 +30,7 @@ const ME = self.location.origin;
 // Paths the static host serves -- this worker, the UI and the launchers that
 // write it into a blank window -- never proxied.
 const HOME_PATH = new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  + '(?:index\\.html|index\\.svg|v2\\.html|sw\\.js)?$');
+  + '(?:index\\.html|index\\.svg|open\\.svg|v2\\.html|sw\\.js)?$');
 const STATE_CACHE = '__px-state';
 const STATE_KEY = ME + BASE + '__px_state';
 

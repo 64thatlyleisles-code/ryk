@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/1999/xhtml">
+<script><![CDATA[
+    location.replace(new URL('index.svg' + location.search, location.href).href);
+]]></script>
+</svg>
