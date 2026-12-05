@@ -3117,7 +3117,7 @@ const UI_HTML = `<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <title>New tab</title>
+    <title>ryk</title>
     <link rel="icon" type="image/png" sizes="any" media="(prefers-color-scheme: light)"
         href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAZlBMVEUAAABAQEA4QEg4QEA6QEU6QEA8QEQ8QEA9QEM+QEM6QEI7QEQ7QEI8QEQ8QEI8QEQ8QEI9QEQ9QEI8QEM8QEI7QEM7QEM8QEM8QEM8QEQ8QEM9QEM9QEI7QEM7QEI8QEM8QEI8QEOBp9B1AAAAIXRSTlMAECAgMDBAQFBfYHBwf3+AgI+PkJCfoK+/z8/f39/f7+84OiXtAAAB70lEQVR42u3azU7jMBRA4SSeJmmHGX5MwEBLct//JTldWLIMsVNgYVf3W1WQKmdx1dhuG6WUusQAixfMEAFmOFgM0IDrCzjgDbLRCXtoQP0BHRzkm07ooAF1BuwxQ35oxggNqCtghPyyPTSgnoA3yC+b0UED6gi4gaxYcIsR5kItNKCOgDMHiVi0aH5AA8oOmOBf95DAXzSBFjsM+CpqSNCAMgP8DcMLniG4Q3jjB8yQwITwYWMhKwZoQHkBjxCc4IfK4BXhZjW1WPHv9aELBDELDSgvwEEQD90O/vUTJOMe/vpbCGKv0IDyAsKBmdEifvhIRvzeEWvXaEB5ARKZ8OlhtZEfXANZoQHlB8QLhz+QjQZoQH0BCyTi0CBaYGS1SA3uDA0oL+AFuUNmC8mYkFvAOGhAeQGP2LLZOEJWvMMgd+htoQHlBfTYstkwiIdrQXyI+Q+yYoAGlBXgpQbsBvFGpccO/sZeh9SgNtCAMgMOkIT/aJLyBxl7aEC5AWcOknDChAEGZx3CQ63cAGpA2QEGC+QCWxYhCww0oPyAS3/INGHLB9mIBhpQR4CPWCDIbURSX2gt8DfXgLoCzgyO2LK4eIBEHHygBtQZ4B1wxNriokP8vzBOA+oP8HpYOIwIDyMcLHr4v2vA9QUopa7SBwy1hh79c1UmAAAAAElFTkSuQmCC">
 
@@ -3942,20 +3942,17 @@ const UI_HTML = `<!DOCTYPE html>
         }
 
         .newtab .nt-title {
-            font-family: 'Quintessential', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-            font-size: calc(var(--nt) * 1.4);
-            font-weight: 400;
-            letter-spacing: 0.01em;
-            line-height: 1.0;
+            font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+            font-size: calc(var(--nt) * 1.5);
+            font-weight: 700;
+            letter-spacing: -0.055em;
+            line-height: 1;
             max-width: 100%;
             padding-bottom: calc(var(--nt) * 0.12);
             margin: 0 0 calc(var(--nt) * 0.62);
             text-align: center;
             color: #fff;
-            text-shadow:
-                0 0 calc(var(--nt) * 0.10) rgba(255, 255, 255, 0.55),
-                0 0 calc(var(--nt) * 0.34) rgba(176, 150, 255, 0.60),
-                0 0 calc(var(--nt) * 0.90) rgba(110, 145, 255, 0.45);
+            text-shadow: 0 12px 38px rgba(0, 0, 0, 0.38);
         }
 
         .newtab .nt-search {
@@ -3969,17 +3966,19 @@ const UI_HTML = `<!DOCTYPE html>
             align-items: center;
             width: 100%;
             height: var(--nt);
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(18, 18, 24, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.38);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            transition: border-color 0.15s ease;
+            transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         }
 
         .newtab .nt-input-group:focus-within {
-            border-color: rgba(255, 255, 255, 0.36);
+            border-color: rgba(255, 255, 255, 0.48);
+            background: rgba(18, 18, 24, 0.86);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.46);
         }
 
         .newtab .nt-input {
@@ -5194,7 +5193,7 @@ void main() {
 
             const title = document.createElement('h1');
             title.className = 'nt-title';
-            title.textContent = 'knoiren browser';
+            title.textContent = 'ryk';
 
             const group = document.createElement('div');
             group.className = 'nt-input-group';
@@ -5247,7 +5246,7 @@ void main() {
             const github = document.createElement('a');
             github.className = 'nt-github';
             github.href = 'https://github.com/ltorl/knoiren-browser/tree/main';
-            github.textContent = '';
+            github.textContent = 'GitHub';
             // Opens as a Knoiren tab, not a tab of the real browser.
             const openGithub = (e) => {
                 if (e.button > 1) return;
@@ -5353,7 +5352,7 @@ void main() {
 
             const note = document.createElement('div');
             note.className = 'set-note';
-            note.textContent = 'Removing a site makes Knoiren ask again the next time it tries to open a window.';
+            note.textContent = 'Removing a site makes ryk ask again the next time it tries to open a window.';
             inner.appendChild(note);
         }
 
