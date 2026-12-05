@@ -8,7 +8,7 @@
 // URLs keep proxy.js's shape: <this directory>__px/<absolute upstream URL>.
 
 const CONFIG = {
-  wisp: 'wss://anura.pro/',
+  wisp: 'wss://fern.best/wisp/',
   libcurl: 'https://cdn.jsdelivr.net/npm/libcurl.js@0.7.4/libcurl.js',
   wasm: 'https://cdn.jsdelivr.net/npm/libcurl.js@0.7.4/libcurl.wasm',
 };
