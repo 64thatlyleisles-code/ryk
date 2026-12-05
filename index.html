@@ -3,7 +3,7 @@
      Peekaboom proxy it browses through, in one page. The proxy is sw.js, this
      file's own service worker, installed on load; there is no other proxy to
      point it at, and Settings only reports it. Deploy as v2.html next to sw.js;
-     index.html and open.svg are the launchers that write this file into a blank
+     index.html and index.svg are the launchers that write this file into a blank
      window, so nothing here may depend on the address bar. -->
 <html lang="en"> 
 
@@ -1489,7 +1489,7 @@ void main() {
         // ---------------------------------------------------------- bootstrap
         // The UI browses through sw.js, a port of the proxy to a service
         // worker, so the page installs it before anything loads. Nothing here
-        // may read the address bar: open.svg writes this file into an
+        // may read the address bar: index.svg writes this file into an
         // about:blank window, where location says nothing about where the page
         // came from while its base URL still does.
         (function () {
@@ -1517,7 +1517,7 @@ void main() {
                 return null;
             })();
             // document.open() hands the new document the URL of whatever wrote
-            // into it, so a page written into a blank window looks like open.svg
+            // into it, so a page written into a blank window looks like index.svg
             // and only its navigation entry still says where it started.
             var entry = performance.getEntriesByType
                 && performance.getEntriesByType('navigation')[0];
@@ -1605,7 +1605,7 @@ void main() {
 
             // Install the worker from a hidden frame at a real URL, for a
             // document that was written into a blank window and so has no
-            // usable container of its own. open.svg wrote this page, so it is
+            // usable container of its own. index.svg wrote this page, so it is
             // there, and a host that serves .html as text/plain still runs it.
             function install(wisp) {
                 return new Promise(function (resolve) {
@@ -1627,10 +1627,10 @@ void main() {
                         finish(e.data.ok ? { ok: true } : { ok: false, error: e.data.error || '' });
                     }
                     var timer = setTimeout(function () {
-                        finish({ ok: false, error: 'No answer from ' + BASE + 'open.svg, which installs ' + BASE + 'sw.js.' });
+                        finish({ ok: false, error: 'No answer from ' + BASE + 'index.svg, which installs ' + BASE + 'sw.js.' });
                     }, 12000);
                     window.addEventListener('message', on);
-                    frame.src = BASE + 'open.svg?px=register'
+                    frame.src = BASE + 'index.svg?px=register'
                         + (wisp ? '&wisp=' + encodeURIComponent(wisp) : '');
                     (document.body || document.documentElement).appendChild(frame);
                 });
@@ -1638,7 +1638,7 @@ void main() {
 
             // Hand the worker a relay once it is already running, for Settings.
             // A written document may not touch its own container, so the message
-            // goes the way the registration went, through a frame of open.svg.
+            // goes the way the registration went, through a frame of index.svg.
             function setWisp(wisp) {
                 WISP = wisp;
                 PX.wisp = wisp;
@@ -1677,7 +1677,7 @@ void main() {
                 if (written) {
                     // A written document may not touch its service worker
                     // container at all -- every call throws InvalidStateError.
-                    // A frame of it at a real URL may, so open.svg installs the
+                    // A frame of it at a real URL may, so index.svg installs the
                     // worker, which then claims the proxied frames by scope.
                     // Nothing else can install it: there is no copy of this
                     // file under the host's 404 page to catch a proxied request

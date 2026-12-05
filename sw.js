@@ -2,7 +2,7 @@
 //
 // A port of proxy.js to a service worker. Everything the Node version did with
 // sockets is done with libcurl.js over a Wisp relay, so the proxy needs no
-// server of its own: open.svg installs this file and it answers every
+// server of its own: index.svg installs this file and it answers every
 // request under its own directory.
 //
 // URLs keep proxy.js's shape: <this directory>__px/<absolute upstream URL>.
@@ -30,7 +30,7 @@ const ME = self.location.origin;
 // Paths the static host serves -- this worker, the UI and the launchers that
 // write it into a blank window -- never proxied.
 const HOME_PATH = new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  + '(?:index\\.html|v2\\.html|sw\\.js|open\\.svg)?$');
+  + '(?:index\\.html|index\\.svg|v2\\.html|sw\\.js)?$');
 const STATE_CACHE = '__px-state';
 const STATE_KEY = ME + BASE + '__px_state';
 

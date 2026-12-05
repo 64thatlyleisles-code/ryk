@@ -15,7 +15,7 @@
 <script><![CDATA[
     // This file does double duty, because on a host that serves .html as
     // text/plain it is the only document here that runs at all. Clicked, it
-    // writes v2.html into a blank window. Loaded as open.svg?px=register in a
+    // writes v2.html into a blank window. Loaded as index.svg?px=register in a
     // hidden frame of that window, it installs the service worker, which the
     // written page cannot do itself -- its own container throws on every call
     // -- and reports back. The worker then answers that window's frames.
