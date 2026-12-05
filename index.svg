@@ -1,22 +1,38 @@
-<svg xmlns="http://www.w3.org/1999/xhtml" style="height: 100%;">
+<svg xmlns="http://www.w3.org/1999/xhtml"
+    style="height: 100%; width: 100%; min-height: 100vh; display: grid; place-items: center; background: #10131a; color: #f5f7fb; font-family: system-ui, sans-serif;">
 
-<title>404 not found</title>
-    
-<button
-    onclick="launch()"
-    style=
-        "
-            width: 100%; height: 100%; font-size: 16pt; font-family: 'Comic Sans MS', sans-serif;
-        "
->
-    click here
-</button>
+<title>Open ryk</title>
+<style>
+    .launcher { display: grid; gap: 14px; width: min(420px, calc(100vw - 40px)); }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.04em; }
+    p { margin: 0; color: #aab2c3; }
+    button {
+        min-height: 48px;
+        padding: 0 18px;
+        border: 1px solid #394154;
+        border-radius: 12px;
+        background: #1b2030;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+    button:hover { background: #252c40; border-color: #687694; }
+    .hint { font-size: 13px; }
+</style>
+
+<main class="launcher">
+    <h1>Open ryk</h1>
+    <p>Choose how to open the browser.</p>
+    <button type="button" onclick="launch(true)">Open in about:blank</button>
+    <button type="button" onclick="launch(false)">Stay in this tab</button>
+    <p class="hint">Both options load the same browser.</p>
+</main>
 
 <script><![CDATA[
     // This file does double duty, because on a host that serves .html as
     // text/plain it is the only document here that runs at all. Clicked, it
-    // writes v2.html into a blank window. Loaded as index.svg?px=register in a
-    // hidden frame of that window, it installs the service worker, which the
+    // loads the UI into either a new blank window or this tab. A hidden
+    // index.svg?px=register frame installs the service worker, which the
     // written page cannot do itself -- its own container throws on every call
     // -- and reports back. The worker then answers that window's frames.
 
@@ -33,29 +49,40 @@
         })
     }
 
-    function launch() {
-        // The window is opened first, while the click is still the reason
-        // anything is happening; a popup asked for after the fetch is blocked.
-        var n = window.open('about:blank', '_blank');
-        if (!n) return;
+    function launch(openBlank) {
+        // Open synchronously from the click so the browser allows the popup.
+        var n = openBlank ? window.open('about:blank', '_blank') : null;
+        if (openBlank && !n) return;
         ui().then(function (text) {
+            if (!openBlank) {
+                var base = new URL('.', location.href).href.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+                var headPattern = /<head(\s[^>]*)?>/i;
+                if (!headPattern.test(text)) throw new Error('The browser page has no head element.');
+                text = text.replace(headPattern, function (head) {
+                    return head + '<base href="' + base + '">';
+                });
+                var url = URL.createObjectURL(new Blob([text], { type: 'text/html' }));
+                location.replace(url);
+                return;
+            }
             var d = n.document;
             d.open();
             d.write(text);
             d.close();
-
-            window.close()
-
-        }, function (err) {
-            n.document.body.textContent = 'Could not load the browser: ' + ((err && err.message) || err);
+            window.close();
+        }).catch(function (err) {
+            var message = 'Could not load the browser: ' + ((err && err.message) || err);
+            if (openBlank) {
+                var body = n.document.body || n.document.documentElement.appendChild(n.document.createElement('body'));
+                body.textContent = message;
+            } else {
+                document.documentElement.textContent = message;
+            }
         });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-        if (!/(?:^|[?&])px=register(?:&|$)/.test(location.search)) {
-            document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.click();
-            return;
-        }
+        if (!/(?:^|[?&])px=register(?:&|$)/.test(location.search)) return;
 
         const tell = (ok, error) => parent.postMessage({ __px: 'registered', ok, error }, location.origin);
         const sw = navigator.serviceWorker;
